@@ -3,7 +3,9 @@ cmake_minimum_required( VERSION 2.8.7 )
 include(ExternalProject)
 
 ExternalProject_Add(nlohmann_json
-    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    # AGWA: fetched from AGWA's fork, at the same commit, so the build does not depend on the
+    # upstream repository staying available. See AGWA-CHANGES.md.
+    GIT_REPOSITORY https://github.com/Australian-Glass-and-Window-Association/json.git
     GIT_TAG "db53bda"
     
     UPDATE_COMMAND ""
