@@ -35,8 +35,15 @@ endif()
 
 set( JSON_BuildTests OFF CACHE BOOL "")
 
+# AGWA: reading BSDF XML files is the only part of this library that needs XMLParser. It is off on
+# AGWA's branch, so XMLParser is neither fetched nor built; set it ON for LBNL's behaviour.
+# See AGWA-CHANGES.md.
+option(OPTICS_PARSER_XML "Read BSDF XML files (needs XMLParser)." OFF)
+
 include(CMakeLists-nlohmann_json.txt)
-include(CMakeLists-xmlParser.txt)
+if(OPTICS_PARSER_XML)
+	include(CMakeLists-xmlParser.txt)
+endif()
 
 add_subdirectory( src )
 

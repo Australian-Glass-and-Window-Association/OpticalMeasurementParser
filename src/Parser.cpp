@@ -5,7 +5,9 @@
 #include <regex>
 #include <algorithm>
 #include <nlohmann/json.hpp>
+#ifdef OPTICS_PARSER_XML   // AGWA: see AGWA-CHANGES.md
 #include <xmlParser/xmlParser.h>
+#endif
 #include "Parser.hpp"
 
 namespace OpticsParser
@@ -50,6 +52,7 @@ namespace OpticsParser
         return product;
     }
 
+#ifdef OPTICS_PARSER_XML   // AGWA: used only by the BSDF XML functions below
     std::optional<double> parseOptionalDoubleNode(XMLParser::XMLNode const & node)
     {
         std::optional<double> result;
@@ -60,6 +63,7 @@ namespace OpticsParser
         }
         return result;
     }
+#endif
 
 
     void Parser::parseHeaderLine(const std::string & line, ProductData & product)
@@ -852,6 +856,7 @@ OpticsParser::ProductData parseIGSDBJson(nlohmann::json const & product_json)
     }
 
 
+#ifdef OPTICS_PARSER_XML   // AGWA: the BSDF XML functions, the only users of XMLParser
     ProductData parseBSDFXML(XMLParser::XMLNode const & xWindowElementNode)
     {
         ProductData product;
@@ -985,6 +990,7 @@ OpticsParser::ProductData parseIGSDBJson(nlohmann::json const & product_json)
           XMLParser::XMLNode::openFileHelper(fname.c_str(), "WindowElement");
         return parseBSDFXML(xWindowElementNode);
     }
+#endif   // OPTICS_PARSER_XML
 
 
 }   // namespace OpticsParser

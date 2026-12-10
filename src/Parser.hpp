@@ -72,6 +72,8 @@ namespace OpticsParser
 	ProductData parseOpticsFile(std::string const& fname);
 	ProductData parseJSONString(std::string const & json);
 	ProductData parseJSONFile(std::string const & fname);
+#ifdef OPTICS_PARSER_XML   // AGWA: see AGWA-CHANGES.md
 	ProductData parseBSDFXMLFile(std::string const & fname);
 	ProductData parseBSDFXMLString(std::string const & contents);
+#endif
 }   // namespace OpticsParser

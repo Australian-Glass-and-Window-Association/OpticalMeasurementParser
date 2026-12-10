@@ -37,13 +37,17 @@ add_executable(${PROJECT_TEST_NAME}
 		read_optics_file_from_disk.unit.cpp
 		convert_optics_to_json.unit.cpp
 		read_igsdb_shading_layer_json.unit.cpp
-		read_bsdf_xml_file.unit.cpp
 		main.cpp 
 		paths.h )
 
 include_directories(${PROJECT_SOURCE_DIR}/src)
 
 target_link_libraries(${PROJECT_TEST_NAME} gmock_main ${LIB_NAME})
+
+# AGWA: the BSDF XML test exists only where the BSDF XML functions do.
+if(OPTICS_PARSER_XML)
+	target_sources(${PROJECT_TEST_NAME} PRIVATE read_bsdf_xml_file.unit.cpp)
+endif()
 
 target_compile_features(${PROJECT_TEST_NAME} PRIVATE cxx_std_17)
 
